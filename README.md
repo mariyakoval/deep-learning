@@ -59,6 +59,20 @@ Accuracy alone is misleading with a rare crisis class, so we report macro-F1, cr
 
 The CNN sees the last 20 days of log return, 21-day vol, relative volume and high-low range. Window, channels, learning rate and feature set were picked on validation loss only (`results/hparam_search.csv`). Macro features were dropped by that search: fed funds in the test years sits up to 19 train standard deviations above its training mean. Everything is produced by `notebooks/milestone1.ipynb`.
 
+### Milestone 2 results
+
+`notebooks/milestone2.ipynb` adds the sanity checks (initial loss, overfit one batch, label-shuffle control, leakage checks, learning curves), a data-size curve, the noise level from seeds and a block bootstrap, and four one-change experiments on validation:
+
+| Run | Change vs M1 model | Val macro-F1 (3 seeds) |
+|---|---|---|
+| R0 | M1 model | 0.578 ± 0.020 |
+| X1 | GRU instead of CNN | 0.554 ± 0.006 |
+| X2 | + FinBERT news sentiment | 0.538 ± 0.012 |
+| X3 | + FinBERT embedding (16 PCs) | 0.517 ± 0.051 |
+| X4 | + macro 3-month changes | 0.519 ± 0.060 |
+
+None beats the M1 model beyond the noise level (0.070 macro-F1 on validation), so the M1 CNN stays the best model. On test it beats persistence clearly on crisis recall (+0.21, paired bootstrap interval 0.13 to 0.31) but not on macro-F1. So far, daily news features do not help.
+
 ## 5. The plan
 
 | Weeks | Work | Who |
@@ -89,6 +103,7 @@ Python 3.9, CPU only. Install, then run the Milestone 1 notebook (about 5 minute
 ```bash
 pip install -r requirements.txt && pip install -e .
 jupyter nbconvert --to notebook --execute --inplace notebooks/milestone1.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/milestone2.ipynb
 ```
 
 Seeds are fixed and PyTorch runs in deterministic mode; two clean runs give byte-identical `results/*.csv`. Figures go to `figures/`.
@@ -100,6 +115,7 @@ python scripts/01_download_data.py
 python scripts/02_make_features.py
 python scripts/03_build_dataset.py
 python scripts/04_embed_news.py
+python scripts/05_news_features.py
 ```
 
-Outputs land in `data/processed/` (`table.parquet` and `news_emb.parquet`).
+Outputs land in `data/processed/`. `table.parquet`, `news_count.parquet` and `news_features.parquet` are committed; `news_emb.parquet` (16 MB) is not.
