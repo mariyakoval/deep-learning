@@ -29,11 +29,11 @@ def run_epoch(model, loader, w, opt=None) -> float:
     return total / len(loader.dataset)
 
 def fit(table, stats, window=60, ch=32, lr=1e-3, seed=0, epochs=100, patience=10, batch_size=64,
-        arch="cnn", train_frac=1.0):
+        arch="cnn", train_frac=1.0, train="train", val="val"):
     """Train on the train split, early-stop on val loss, return (best model, per-epoch loss history).
     train_frac < 1 keeps only the most recent share of the train period (data-size curve)."""
     set_seed(seed)
-    tr, va = MarketDataset(table, "train", stats, window), MarketDataset(table, "val", stats, window)
+    tr, va = MarketDataset(table, train, stats, window), MarketDataset(table, val, stats, window)
     if train_frac < 1:
         k = int(len(tr) * train_frac)
         tr.dates, tr.end = tr.dates[-k:], tr.end[-k:]

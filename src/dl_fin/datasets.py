@@ -9,13 +9,14 @@ FEATURE_SETS = {"price+macro": PRICE_MACRO,
                 "price_relvol": ["log_ret", "rv_21", "rel_volume", "hl_range"]}
 
 def split_days(table, split) -> pd.DatetimeIndex:
-    """Target days of a split. The last VOL_HORIZON days are dropped so no target reaches into the next split."""
-    a, b = C.SPLITS[split]
+    """Target days of a split: a name in config.SPLITS or a (start, end) date pair.
+    The last VOL_HORIZON days are dropped so no target reaches into the next split."""
+    a, b = C.SPLITS[split] if isinstance(split, str) else split
     return table.loc[a:b].index[:-C.VOL_HORIZON]
 
-def fit_stats(table, features=PRICE_MACRO) -> dict:
-    """Normalisation constants for features and log-vol target, from the train split only."""
-    t = table.loc[split_days(table, "train")]
+def fit_stats(table, features=PRICE_MACRO, split="train") -> dict:
+    """Normalisation constants for features and log-vol target, from the training days only."""
+    t = table.loc[split_days(table, split)]
     x, v = t[features].values, np.log(t.fwd_rv.values)
     return {"features": list(features), "x_mean": x.mean(0), "x_std": x.std(0), "v_mean": v.mean(), "v_std": v.std()}
 

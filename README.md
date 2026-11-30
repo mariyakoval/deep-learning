@@ -61,17 +61,17 @@ The CNN sees the last 20 days of log return, 21-day vol, relative volume and hig
 
 ### Milestone 2 results
 
-`notebooks/milestone2.ipynb` adds the sanity checks (initial loss, overfit one batch, label-shuffle control, leakage checks, learning curves), a data-size curve, the noise level from seeds and a block bootstrap, and four one-change experiments on validation:
+`notebooks/milestone2.ipynb` adds the sanity checks (initial loss, overfit one batch, label-shuffle control, leakage checks, learning curves), a data-size curve, and four one-change experiments. The 2-year validation split turned out too short (95% CI ±0.070 macro-F1), so the experiments are compared with **rolling-origin validation**: for each year 2011-2019, train on all earlier years and validate on that year (9 folds, 2,219 days, CI ±0.048).
 
-| Run | Change vs M1 model | Val macro-F1 (3 seeds) |
-|---|---|---|
-| R0 | M1 model | 0.578 ± 0.020 |
-| X1 | GRU instead of CNN | 0.554 ± 0.006 |
-| X2 | + FinBERT news sentiment | 0.538 ± 0.012 |
-| X3 | + FinBERT embedding (16 PCs) | 0.517 ± 0.051 |
-| X4 | + macro 3-month changes | 0.519 ± 0.060 |
+| Run | Change vs M1 model | Rolling val macro-F1 (pooled) | Paired Δ vs R0 [95%] |
+|---|---|---|---|
+| R0 | M1 model | 0.577 ± 0.006 | |
+| X1 | GRU instead of CNN | 0.584 ± 0.015 | +0.012 [-0.016, +0.039] |
+| X2 | + FinBERT news sentiment | 0.569 ± 0.015 | -0.011 [-0.042, +0.021] |
+| X3 | + FinBERT embedding (16 PCs) | 0.525 ± 0.027 | -0.049 [-0.116, +0.018] |
+| X4 | + macro 3-month changes | 0.537 ± 0.031 | -0.019 [-0.061, +0.023] |
 
-None beats the M1 model beyond the noise level (0.070 macro-F1 on validation), so the M1 CNN stays the best model. On test it beats persistence clearly on crisis recall (+0.21, paired bootstrap interval 0.13 to 0.31) but not on macro-F1. So far, daily news features do not help.
+News sentiment does not help (any gain is at most about +0.02 macro-F1), and the news embedding makes volatility forecasts worse. On test the M1 CNN beats persistence clearly on crisis recall (+0.21, paired bootstrap interval 0.13 to 0.31) but not on macro-F1, and it stays our main model.
 
 ## 5. The plan
 
