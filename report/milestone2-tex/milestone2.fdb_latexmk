@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1796135429.22957 "/Users/appstyle/Documents/DeepLearning/report/milestone2-tex/milestone2.tex" "milestone2.pdf" "milestone2" 1796135429.77842 0
-  "/Users/appstyle/Documents/DeepLearning/report/milestone2-tex/milestone2.tex" 1796135376.30198 9938 9f8db6bd8ce21cd8601e9cf77c81faab ""
+["pdflatex"] 1796144782.40309 "/Users/appstyle/Documents/DeepLearning/report/milestone2-tex/milestone2.tex" "milestone2.pdf" "milestone2" 1796144782.95928 0
+  "/Users/appstyle/Documents/DeepLearning/report/milestone2-tex/milestone2.tex" 1796144781.99249 16114 303c8c110d3998f2a74f7e80beba0ea9 ""
   "/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1741388039 2971 def0b6c1f0b107b3b936def894055589 ""
   "/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1741388039 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/map/fontname/texfonts.map" 1741388039 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -12,6 +12,8 @@
   "/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/tfm/jknappen/ec/ecrm1000.tfm" 1741388039 3584 adb004a0c8e7c46ee66cad73671f37b4 ""
   "/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/tfm/jknappen/ec/ecrm1440.tfm" 1741388039 3584 3169d30142b88a27d4ab0e3468e963a2 ""
   "/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/tfm/jknappen/ec/ecrm1728.tfm" 1741388039 3584 3c76ccb63eda935a68ba65ba9da29f1a ""
+  "/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/tfm/jknappen/ec/ecti1000.tfm" 1741388039 3072 3bce340d4c075dffe6d4ec732b4c32fe ""
+  "/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/tfm/jknappen/ec/ectt1000.tfm" 1741388039 1536 06717a2b50de47d4087ac0e6cd759455 ""
   "/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/tfm/jknappen/ec/tcrm1000.tfm" 1741388039 1536 e07581a4bb3136ece9eeb4c3ffab8233 ""
   "/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1741388039 1004 54797486969f23fa377b128694d548df ""
   "/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex9.tfm" 1741388039 996 a18840b13b499c08ac2de96a99eda4bc ""
@@ -32,6 +34,8 @@
   "/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfbx1728.pfb" 1741388039 139826 9213617a7cb78635fc326b859c0b2273 ""
   "/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfrm0900.pfb" 1741388039 149037 995a6f1e12c1d647b99b1cf55db78699 ""
   "/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb" 1741388039 138258 6525c253f16cededa14c7fd0da7f67b2 ""
+  "/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfti1000.pfb" 1741388039 186554 e8f0fa8ca05e038f257a06405232745f ""
+  "/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sftt1000.pfb" 1741388039 169201 9ebf99020dde51a5086e186761a34e8f ""
   "/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/tex/context/base/mkii/supp-pdf.mkii" 1741388039 71627 94eb9990bed73c364d7f53f960cc8c5b ""
   "/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/tex/generic/atbegshi/atbegshi.sty" 1741388039 24708 5584a51a7101caf7e6bbf1fc27d8f7b1 ""
   "/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty" 1741388039 40635 c40361e206be584d448876bba8a64a3b ""
@@ -90,9 +94,9 @@
   "figures/m2_error_analysis.png" 1796135280.47617 115932 8b35cca0720b717958b752890710b895 ""
   "figures/m2_r0_learning_curves.png" 1796135196.47184 42623 ed78a5a33cb7f1baeabd4d9e53813f38 ""
   "figures/m2_rolling_cv.png" 1796135237.6342 64319 99f6519587b80435beb50380cbaf8c2d ""
-  "milestone2.aux" 1796135429.72487 1717 5b4a1142f5babb41f6292f6aed4a1ead "pdflatex"
-  "milestone2.out" 1796135429.44841 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "milestone2.tex" 1796135376.30198 9938 9f8db6bd8ce21cd8601e9cf77c81faab ""
+  "milestone2.aux" 1796144782.89681 2332 c8dcab4a7a22bfd646066da8888d3566 "pdflatex"
+  "milestone2.out" 1796144782.62372 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "milestone2.tex" 1796144781.99249 16114 303c8c110d3998f2a74f7e80beba0ea9 ""
   (generated)
   "milestone2.aux"
   "milestone2.log"

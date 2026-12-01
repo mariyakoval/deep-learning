@@ -10,30 +10,46 @@
 \begin{document}
 \begin{center}
 {\LARGE\bfseries Predicting S\&P 500 Volatility Regimes: Milestone 2}\\[4pt]
-Team \textbf{Gradient Descenders}: Prisha, Mariia\\[2pt]
+Team Gradient Capital: Prisha, Mariia\\[2pt]
 Code: github.com/mariyakoval/deep-learning (notebooks/milestone2.ipynb)
 \end{center}
 
-\section*{1. Project and what is new}
-\begin{itemize}
-\item \textbf{Goal:} predict how volatile SPY will be over the next 5 trading days, as a regime (calm, middle, crisis) and as a number.
-\item \textbf{Main question:} does daily financial news make the prediction better?
-\item \textbf{Data and splits} are the same as in M1 (full dataset): train May 2009 to 2017, validation 2018--2019, test 2020--2023 (Table~1). The last 5 days of each split are dropped so no target reaches into the next split.
-\item \textbf{New in M2:} sanity checks, news features (FinBERT sentiment, FinBERT embedding and daily article count), six experiments, and (after feedback) validation over 9 years instead of 2.
-\end{itemize}
+\section*{1. Project, data and splits}
+We try to predict how volatile SPY will be over the next 5 trading days, as a regime (calm, middle, crisis) and as a number (annualized realized volatility of the next 5 returns).
+In Milestone 2, we want to investigate whether daily financial news makes the prediction better. We use all 4,773 trading days (2006-01-06 to 2024-12-23), 
+plus the full news set (every article is embedded with frozen FinBERT and averaged per trading day). The splits below are fixed by date and are unchanged since M1.
+We split future volatility into calm, middle and crisis using two cut-off values, 10.6\% and 21.3\%. They are picked from the training data only, so the middle 37\% of days are 
+middle, the lowest 50\% are calm and the top 13\% are crisis.
+In this milestone, we perform pipeline checks, include news features (FinBERT sentiment, FinBERT embedding and daily article count), conduct six experiments with a run log, and perform validation over 9 years instead of 2.
 
 \begin{center}
-\begin{tabular}{lrrrrr}
+\small
+\begin{tabular}{lccrrrrr}
 \toprule
-split & days & calm & middle & crisis & crisis share\\
+split & first target day & last target day & days & calm & middle & crisis & crisis share\\
 \midrule
-train & 2,178 & 1086 & 808 & 284 & 13\%\\
-val & 498 & 281 & 145 & 72 & 14\%\\
-test & 1,001 & 292 & 453 & 256 & 26\%\\
+train & 2009-05-01 & 2017-12-21 & 2,178 & 1086 & 808 & 284 & 13\%\\
+val & 2018-01-02 & 2019-12-23 & 498 & 281 & 145 & 72 & 14\%\\
+test & 2020-01-02 & 2023-12-21 & 1,001 & 292 & 453 & 256 & 26\%\\
 \bottomrule
 \end{tabular}
-\captionof{table}{Days per regime. The test years (COVID, 2022) are much more volatile than train.}
+\captionof{table}{Days per regime (chronological split, never shuffled). The test years (COVID, 2022) are much more volatile than train, so a ``majority class'' model that predicts calm is right only 29\% of the time on test.}
 \end{center}
+
+\textbf{Leakage check} (notebook section 2):
+
+\textbf{Targets do not overlap across splits.} The last training day (2017-12-21) looks ahead only up to 2017-12-29, and validation starts on 2018-01-02. 
+The same holds for validation and test (the last validation day looks ahead to 2019-12-31, and test starts on 2020-01-02). All dates are unique and in order.
+
+\textbf{No shared rows:} 0 identical feature rows between train--val, train--test and val--test.
+
+\textbf{No future information in features:} We recomputed the price features and the relative news volume for 20 random days using only data up to that day. 
+The values did not change at all (difference 0.0), so they never use future data. News from weekends and holidays is moved to the next trading day, never to an 
+earlier one, and every news date is a real trading day.
+
+\textbf{Fit on train only:} the scaling of the inputs, the regime cut-offs and the news PCA (which shrinks the news embedding to 16 numbers) are all computed 
+from training data only. In the 9-year validation of Section~3, the cut-offs and the PCA stay fixed on 2009--2017, so they were also computed on some years 
+that later serve as validation. This does not leak the answers because the cut-offs are just fixed percentiles of the training data, and the PCA never looks at the labels.
 
 \section*{2. Sanity checks}
 \begin{center}
@@ -44,10 +60,10 @@ check & expected & result\\
 \midrule
 E1 one batch & target comes after the input window & true for every sample\\
 E2 starting loss & CE $=\ln 3=1.099$, MSE about 1 & CE 1.097, MSE 1.19\\
-E3 overfit 32 samples & loss near 0, 100\% accuracy & CE 0.007, 100\% accuracy\\
+E3 overfit 32 samples (300 steps, no dropout or weight decay) & loss near 0, 100\% accuracy & 100\% accuracy from step 100; at step 200 CE 0.007, MSE 0.0001; step 300 CE 0.002\\
 E4 baselines (val) & model beats simple rules & macro-F1 0.578 vs persistence 0.505, majority 0.240\\
-E5 leakage & no shared days, no future data & none found (price and news-volume features unchanged when the future is removed)\\
-E5 shuffled labels & score drops to chance & macro-F1 0.375 (chance 0.331, real 0.578)\\
+E5 leakage & no shared days, no future data & none found\\
+E5 shuffled labels (train labels permuted, 3 seeds) & score drops to chance & macro-F1 $0.375\pm0.063$ (chance 0.331, real 0.578); vol MAE 0.0596 vs train-median 0.0611\\
 \bottomrule
 \end{tabular}
 \captionof{table}{All checks pass.}
@@ -57,29 +73,57 @@ E5 shuffled labels & score drops to chance & macro-F1 0.375 (chance 0.331, real 
 \fig{m2_r0_learning_curves.png}{0.38}\hfill\fig{m2_e6_data_size.png}{0.58}
 \caption{Left: learning curves (3 seeds, dots = epoch kept). Right: score vs amount of training data.}
 \end{figure}
-\begin{itemize}
-\item \textbf{Learning curves:} validation loss stops improving after about 15 epochs while training loss keeps falling. Early stopping keeps the best epoch, so overfitting stays small.
-\item \textbf{Data size (E6):} more data does not help. Using 25\%, 50\% or 100\% of the training years gives about the same score (0.54, 0.54, 0.58). Only 10\% fails, because it has no crisis days. So the model, not the data amount, is the limit.
-\item \textbf{Noise (E7):} on the 2-year validation split the 95\% error bar is $\pm0.070$ macro-F1. That is bigger than any improvement we could expect.
-\end{itemize}
+
+\textbf{Learning curves:} training loss keeps falling, while validation loss flattens after about 5 epochs and drifts up after about 15 (mild overfitting). 
+Early stopping keeps epochs 12--15; the train--validation gap there is small (about 0.1), so the model is not memorizing. There is no underfitting because
+both losses fall well below their starting value.
+
+\textbf{Data size (E6):} more data does not help. Using 25\%, 50\% or 100\% of the training years gives about the same score (0.54, 0.54, 0.58). Only 10\% fails, because it has no crisis days.
+
+\textbf{Noise (E7):} seed std of R0 is 0.020 macro-F1, but the 95\% error bar from a 20-day block bootstrap on the 2-year validation split is $\pm0.070$ (the i.i.d. formula would give a too-small $\pm0.042$ for accuracy versus $\pm0.079$, because neighbouring days are correlated). That is bigger than any improvement we could expect.
 
 \section*{3. Better validation: 9 years instead of 2}
-\begin{itemize}
-\item \textbf{Problem:} with only 2 validation years we could not tell if one model is better than another.
-\item \textbf{Fix (rolling-origin validation):} for each year from 2011 to 2019, train on all earlier years and validate on that year. That is 9 rounds and 2,219 validation days instead of 498. The test years are never used.
-\item \textbf{Result:} the error bar shrinks from $\pm0.070$ to $\pm0.048$. Comparing two models year by year (same years, so hard years cancel out) gives intervals of $\pm0.03$ to $\pm0.07$ (Table~3).
-\end{itemize}
+
+With only 2 validation years we could not tell if one model is better than another. Therefore, for each year from 2011 to 2019, train on all earlier years 
+and validate on that year. That is 9 rounds and 2,219 validation days instead of 498. The test years are never used.
+As a result, the error bar shrinks from $\pm0.070$ to $\pm0.048$. Comparing two models year by year (same years, so hard years cancel out) gives intervals of
+ $\pm0.03$ to $\pm0.07$ (Table~3).
+
 \begin{figure}[h]\centering
 \fig{m2_rolling_cv.png}{0.62}
 \caption{Score per validation year, price-only model vs three news models (sentiment, embedding, volume; mean $\pm$ std, 3 seeds).}
 \end{figure}
-\begin{itemize}
-\item Scores change much more between years than between models (the M1 model: 0.31 in 2017, a year with no crisis days, to 0.61 in 2016). This is why 2 years were not enough.
-\end{itemize}
+
+Scores change much more between years than between models (the M1 model: 0.31 in 2017, a year with no crisis days, to 0.61 in 2016). This is why 2 years were not enough.
 
 \section*{4. Experiments}
-R0 is the M1 model: a small 1D CNN (4,356 parameters) that looks at the last 20 days of 4 price features. Each experiment changes one thing (X6 combines X2 and X5). Each is run with 3 seeds and scored with the 9-year validation. X5 and X6 use the daily article count, relative to its own trailing 1-year mean (past days only).
+R0 is the M1 model: a small 1D CNN (4,356 parameters) that looks at the last 20 days of 4 price 
+features. Each experiment changes one thing; everything else is fixed 
+(window 20, 16 channels, Adam 1e-3, weight decay 1e-4, batch 64, dropout 0.2, early stopping with 
+patience 10, 3 seeds). All runs are logged per seed in \texttt{results/m2\_run\_log\_seeds.csv} 
+(2-year split) and \texttt{results/m2\_rolling\_cv\_runs.csv}, \texttt{m2\_rolling\_cv\_pooled.csv}, 
+\texttt{m2\_rolling\_cv\_paired.csv} (9-year validation).
 
+\begin{center}
+\small
+\begin{tabular}{lp{3.3cm}p{5.2cm}}
+\toprule
+ID & change & why we tried it\\
+\midrule
+X1 & GRU (32 units) instead of CNN & a recurrent model may track volatility build-up better; 2.5$\times$ fewer parameters\\
+X2 & + news sentiment (pos, neg, has-news) & main question, smallest news signal\\
+X3 & + news embedding (16 PCs) & main question, richer news signal\\
+X4 & + 3-month changes of CPI, yield spread, fed funds & M1 macro levels fell outside the train range; changes stay closer to it\\
+X5 & + relative news volume (daily article count vs its trailing 1-year mean, past days only) & volatility may follow attention, which sentiment cannot show\\
+X6 & X5 + X2 & does volume add anything on top of sentiment?\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Experiment plan. X5 and X6 were added after feedback and are run only on the 9-year validation.}
+\end{center}
+
+\textbf{Round 1 (2-year validation, X1--X4).} Macro-F1 was 0.554 (X1), 0.538 (X2), 0.517 (X3), 0.519 (X4) versus 0.578 for R0. All differences are inside the 0.070 noise threshold, so round 1 could not rank the models. This is why we switched to the 9-year validation (Section~3) and re-ran everything there.
+
+\textbf{Round 2 (9-year rolling validation, X1--X6).}
 \begin{center}
 \small
 \begin{tabular}{llccc}
@@ -95,58 +139,112 @@ X5 & + news volume (relative) & 0.570 $\pm$ 0.013 & $-0.007$ [$-0.036$, $+0.023$
 X6 & + news volume + sentiment & 0.561 $\pm$ 0.014 & $-0.006$ [$-0.050$, $+0.038$] & 4 of 9\\
 \bottomrule
 \end{tabular}
-\captionof{table}{Validation over 2011--2019, mean $\pm$ std over 3 seeds. If the interval contains 0, the difference could be noise.}
+\captionof{table}{Validation 2011--2019. Macro-F1: we put all 2,219 validation days together and 
+report the average and spread over 3 seeds. Difference: for each of the 9 years we take the
+ gap to R0, then average these gaps and give a 95\% interval. This can differ a little from the gap 
+ between the two macro-F1 numbers. }
 \end{center}
 \begin{itemize}
-\item \textbf{News sentiment (X2): slightly worse} ($-0.011$), better in only 2 of 9 years. News sentiment does not help on this data.
-\item \textbf{News embedding (X3): worse} ($-0.049$). Its volatility error is clearly worse, in 8 of 9 years. The 16 extra inputs mostly add noise.
-\item \textbf{News volume (X5, X6): no gain.} The relative article count alone (X5) is $-0.007$, with the same volatility error as R0 (0.0430 vs 0.0429). Adding it to sentiment (X6) is $-0.006$. X6's higher crisis recall ($+0.021$) has a very wide interval ($-0.097$ to $+0.139$) and appears in only 2 of 9 years, so we read it as noise. Volume does not rescue sentiment. The count is a rough measure: on 76\% of news days exactly 50 articles were collected, so the collection looks capped. This result says that this count carries no signal, not that news volume can never help.
-\item \textbf{GRU (X1): slightly better} ($+0.012$), but within noise. It does catch a few more crisis days ($+0.022$ crisis recall, a real difference).
-\item \textbf{Macro changes (X4): slightly worse} ($-0.019$), within noise.
-\item \textbf{Main question:} none of the news inputs (sentiment, embedding, volume) improves on the price-only model; the best any of them could add is about $+0.02$ to $+0.04$ macro-F1, within the noise.
+\item \textbf{News sentiment (X2): slightly worse} ($-0.011$), better in only 2 of 9 years. 
+News sentiment does not help on this data.
+\item \textbf{News embedding (X3): worse} ($-0.049$). Its volatility error is clearly worse 
+(+0.0046 MAE, interval +0.0019 to +0.0073, 8 of 9 years). The 16 extra inputs mostly add noise; 
+early stopping picks epoch 3 on average.
+\item \textbf{News volume (X5, X6): no gain.} The relative article count alone (X5) is $-0.007$, 
+with the same volatility error as R0 (0.0430 vs 0.0429). Adding it to sentiment (X6) is $-0.006$. 
+X6's higher crisis recall ($+0.021$) has a very wide interval ($-0.097$ to $+0.139$) and 
+appears in only 2 of 9 years, so we read it as noise. Volume does not rescue sentiment.
+ The count is a rough measure: on 76\% of news days exactly 50 articles were collected, 
+ so the collection looks capped. Our result says that this count carries no signal, not that news volume can never help.
+\item \textbf{GRU (X1): slightly better} ($+0.012$), but within noise on macro-F1. 
+Its crisis recall is higher by $+0.022$ [$+0.003$, $+0.042$], the only improvement whose 
+interval excludes 0. On the 2-year split it looked slightly worse, which shows how noisy 
+that split was.
+\item \textbf{Macro changes (X4): slightly worse} ($-0.019$), within noise. The macro series change slowly and 2009--2017 has only one hiking cycle.
+\item \textbf{Main question:} none of the news inputs (sentiment, embedding, volume) improves on the price-only model; 
+the best any of them could add is about $+0.02$ to $+0.04$ macro-F1, within the noise. 
 \end{itemize}
 
 \section*{5. Test results (2020--2023, 1,001 days)}
+\textbf{Metric.} Accuracy is misleading when one class is rare and a missed crisis is costly, 
+so the main metric is macro-F1 over the three regimes, plus crisis recall; for the volatility 
+number we report MAE and RMSE on the annualized scale. All four rows below are scored on the same 
+1,001 test days.
 \begin{center}
 \small
-\begin{tabular}{lrcccc}
+\begin{tabular}{lrccccc}
 \toprule
-model & params & macro-F1 & crisis recall & vol MAE & vol RMSE\\
+model & params & macro-F1 & $\pm$95\% CI & crisis recall & vol MAE & vol RMSE\\
 \midrule
-trivial: majority & 0 & 0.151 & 0.000 & 0.0927 & 0.1646\\
-M1 baseline: persistence & 0 & 0.543 & 0.574 & 0.0775 & 0.1160\\
-M1 model (R0) & 4,356 & 0.587 $\pm$ 0.015 & 0.765 $\pm$ 0.023 & 0.0690 $\pm$ 0.0025 & 0.1294 $\pm$ 0.0089\\
-best M2 (X1) & 1,732 & 0.564 $\pm$ 0.012 & 0.792 $\pm$ 0.010 & 0.0644 $\pm$ 0.0003 & 0.1226 $\pm$ 0.0010\\
+trivial: majority & 0 & 0.151 & 0.032 & 0.000 & 0.0927 & 0.1646\\
+M1 baseline: persistence & 0 & 0.543 & 0.062 & 0.574 & 0.0775 & 0.1160\\
+M1 model (R0) & 4,356 & 0.587 $\pm$ 0.015 & 0.053 & 0.765 $\pm$ 0.023 & 0.0690 $\pm$ 0.0025 & 0.1294 $\pm$ 0.0089\\
+best M2 (X1) & 1,732 & 0.564 $\pm$ 0.012 & 0.052 & 0.792 $\pm$ 0.010 & 0.0644 $\pm$ 0.0003 & 0.1226 $\pm$ 0.0010\\
 \bottomrule
 \end{tabular}
-\captionof{table}{Test set, scored once at the end of the notebook. Models: mean $\pm$ std over 5 seeds. Best M2 = best experiment on validation (GRU; no news model beat R0 on validation, so none was run on test). Persistence = ``the next 5 days look like the last 5''.}
+\captionof{table}{Test set, scored once at the end of the notebook. Models: mean $\pm$ std over 5 seeds. Best M2 = best experiment on validation (GRU; no news model beat R0 on validation, so none was run on test). Persistence = ``the next 5 days look like the last 5''. $\pm$95\% CI: 20-day block bootstrap on seed-0 predictions (neighbouring days are correlated).}
 \end{center}
 \begin{itemize}
-\item \textbf{Crises:} the CNN catches far more crisis days than persistence (0.76 vs 0.57; difference $+0.211$ [$+0.128$, $+0.314$]). This is a real gain, and a missed crisis is the most costly mistake.
+\item \textbf{Crises:} the CNN catches far more crisis days than persistence (0.76 vs 0.57; 
+difference $+0.211$ [$+0.128$, $+0.314$]). 
 \item \textbf{Overall (macro-F1):} the CNN is ahead of persistence ($+0.039$ [$-0.003$, $+0.078$]), but the interval touches 0, so this is not proven.
-\item \textbf{GRU vs CNN:} the GRU is worse on test ($-0.034$ [$-0.060$, $-0.008$]), the opposite of validation. The two are close. We keep the M1 CNN as our main model.
+\item \textbf{Uncertainty:} the CIs of R0, X1 and persistence overlap on macro-F1, so 
+only paired differences (computed on the same days) can separate them; the majority baseline 
+is clearly worse than all three.
+\item \textbf{GRU vs CNN:} the GRU is worse on test ($-0.034$ [$-0.060$, $-0.008$]), the opposite 
+of validation. The two are close. We keep the M1 CNN as our main model.
 \end{itemize}
 
 \section*{6. Error analysis (validation 2018--2019, R0)}
+We analyze validation, not test, so the test set stays untouched until the final run.
 \begin{figure}[h]\centering
 \fig{m2_error_analysis.png}{0.95}
 \caption{Left: confusion matrix. Right: actual volatility over time; red dots = wrong regime.}
 \end{figure}
 \begin{itemize}
-\item \textbf{Mistakes happen when the regime changes.} If the next 5 days stay in the same regime, the model is right 85\% of the time. If the regime changes, only 35\%.
-\item \textbf{The volatility forecast is late.} It matches the actual volatility of 4 days earlier (correlation 0.80) better than today's (0.68).
-\item \textbf{Middle is the hardest class} (F1 0.40). It gets confused with both calm and crisis.
-\item \textbf{Most confident mistakes:} calling a crisis right after a spike (Feb 2018, Dec 2018). The model expects high volatility to last, but it calms down fast.
+\item \textbf{Mistakes happen when the regime changes.} If the next 5 days stay in the same regime 
+as the last 5 (296 days), the model is right 85\% of the time. If the regime changes (202 days, 
+41\% of validation), only 35\%. Persistence is right on every stable day and wrong on every change 
+day by definition, so the model's edge is anticipating some changes.
+\item \textbf{The volatility forecast is late.} It matches the actual volatility of 4 days earlier 
+(correlation 0.80) better than today's (0.68).
+\item \textbf{Middle is the hardest class} (F1 0.40, versus 0.82 for calm and 0.49 for crisis). 
+Of 145 middle days, 55 are called crisis and 37 calm. Crisis precision is only 0.41 (recall 0.63).
+\item \textbf{Most confident mistakes:} calling a crisis right after a spike (Feb 2018, Dec 2018). 
+Recent volatility was about 0.35-s0.50 while the next week was already 0.11-0.21: the model expects 
+high volatility to last, but it calms down fast. Possible fix to test is a loss on the raw 
+volatility scale and features that signal reversion.
 \end{itemize}
 
-\section*{7. Plan for the final submission}
+\section*{7. Reproducibility}
+
+\textbf{How to run:} \texttt{pip install -r requirements.txt \&\& pip install -e .}, 
+then \emph{Restart and run all} in 
+
+\texttt{notebooks/milestone2.ipynb}. No checkpoints or downloads are needed, because the notebook 
+reads the committed snapshots in \texttt{data/processed/} (price table, FinBERT news features, article counts). 
+
+\textbf{Seeds:} \texttt{SEEDS = [0,1,2]} for all validation runs and 
+\texttt{TEST\_SEEDS = [0,1,2,3,4]} for the test models; \texttt{set\_seed} is called before 
+every model, the DataLoader generator is seeded, PyTorch runs in deterministic mode, and the 
+bootstrap and label-shuffle use seeded generators. Every result is reported as mean $\pm$ std 
+over seeds.
+
+\textbf{Outputs:} all tables are written to \texttt{results/} (\texttt{m2\_run\_log*.csv}, 
+\texttt{m2\_rolling\_cv\_*.csv}, \texttt{m2\_test\_results.csv}, \texttt{m2\_test\_ci.csv}) 
+and figures to \texttt{figures/}.
+
+\textbf{Test split:} the test split is read only in notebook section 5, and all choices 
+(features, model, best experiment) are made on validation.
+
+
+\section*{8. Plan for the final submission}
 \begin{itemize}
 \item Use the 9-year validation for all remaining choices.
-\item Train the final model with 5 seeds, save the checkpoints, and run the test set once.
+\item Train the final model with 5 seeds, and run the test set once.
 \item Look at the test errors around COVID, the 2022 bear market and SVB.
 \item Address the Milestone 2 feedback.
-\item Clean final notebook that runs top to bottom; final tables and figures.
-\item Write up conclusions and limitations: self-made labels, news only from today's S\&P 500 companies, article counts that look capped at 50 per day, and the negative news result (sentiment, embedding and volume).
-\item Update the README.
+\item Write up conclusions and limitations: self-made labels, news only from today's S\&P 500 companies, 
+article counts that look capped at 50 per day, and the negative news result (sentiment, embedding and volume).
 \end{itemize}
 \end{document}
