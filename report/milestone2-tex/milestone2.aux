@@ -3,11 +3,18 @@
 \providecommand\HyField@AuxAddToFields[1]{}
 \providecommand\HyField@AuxAddToCoFields[2]{}
 \@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Days per regime (chronological split, never shuffled). The test years (COVID, 2022) are much more volatile than train, so a ``majority class'' model that predicts calm is right only 29\% of the time on test.}}{1}{table.1}\protected@file@percent }
+\newlabel{tab:split}{{1}{1}{Days per regime (chronological split, never shuffled). The test years (COVID, 2022) are much more volatile than train, so a ``majority class'' model that predicts calm is right only 29\% of the time on test}{table.1}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces All checks pass.}}{1}{table.2}\protected@file@percent }
+\newlabel{tab:checks}{{2}{1}{All checks pass}{table.2}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Left: learning curves (3 seeds, dots = epoch kept). Right: score vs amount of training data.}}{2}{figure.caption.3}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Score per validation year, price-only model vs three news models (sentiment, embedding, volume; mean $\pm $ std, 3 seeds).}}{2}{figure.caption.5}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Experiment plan. X5 and X6 were added after feedback and are run only on the 9-year validation.}}{3}{table.3}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Validation 2011--2019. Macro-F1: we put all 2,219 validation days together and report the average and spread over 3 seeds. Difference: for each of the 9 years we take the gap to R0, then average these gaps and give a 95\% interval. This can differ a little from the gap between the two macro-F1 numbers. }}{3}{table.4}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Test set, scored once at the end of the notebook. Models: mean $\pm $ std over 5 seeds. Best M2 = best experiment on validation (GRU; no news model beat R0 on validation, so none was run on test). Persistence = ``the next 5 days look like the last 5''. $\pm $95\% CI: 20-day block bootstrap on seed-0 predictions (neighbouring days are correlated).}}{4}{table.5}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Left: confusion matrix. Right: actual volatility over time; red dots = wrong regime.}}{4}{figure.caption.9}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Score per validation year, price-only model (R0) vs the two news models (X2 sentiment, X3 embedding); mean $\pm $ std, 3 seeds.}}{2}{figure.caption.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Experiment plan: four changes, one at a time.}}{3}{table.3}\protected@file@percent }
+\newlabel{tab:plan}{{3}{3}{Experiment plan: four changes, one at a time}{table.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Run log, 2-year validation (mean $\pm $ std over 3 seeds).}}{3}{table.4}\protected@file@percent }
+\newlabel{tab:round1}{{4}{3}{Run log, 2-year validation (mean $\pm $ std over 3 seeds)}{table.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Validation over 2011-2019, mean ± std over 3 seeds. If the interval contains 0, the difference could be noise.}}{3}{table.5}\protected@file@percent }
+\newlabel{tab:round2}{{5}{3}{Validation over 2011-2019, mean ± std over 3 seeds. If the interval contains 0, the difference could be noise}{table.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Test results. Mean ± std over 5 seeds. Best M2 is selected by 9-year validation macro-F1. 95\% CIs use a 20-day block bootstrap on seed-0 predictions.}}{4}{table.6}\protected@file@percent }
+\newlabel{tab:test}{{6}{4}{Test results. Mean ± std over 5 seeds. Best M2 is selected by 9-year validation macro-F1. 95\% CIs use a 20-day block bootstrap on seed-0 predictions}{table.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Left: confusion matrix. Right: actual volatility over time; red dots = wrong regime.}}{5}{figure.caption.9}\protected@file@percent }
 \gdef \@abspage@last{5}

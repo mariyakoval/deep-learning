@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025/Homebrew) (preloaded format=pdflatex 2025.3.15)  1 DEC 2026 18:06
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025/Homebrew) (preloaded format=pdflatex 2025.3.15)  3 DEC 2026 17:22
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -282,24 +282,24 @@ File: l3backend-pdftex.def 2024-05-08 L3 backend support: PDF output (pdfTeX)
 ) (./milestone2.aux)
 \openout1 = `milestone2.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 10.
-LaTeX Font Info:    ... okay on input line 10.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 10.
-LaTeX Font Info:    ... okay on input line 10.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 10.
-LaTeX Font Info:    ... okay on input line 10.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 10.
-LaTeX Font Info:    ... okay on input line 10.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 10.
-LaTeX Font Info:    ... okay on input line 10.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 10.
-LaTeX Font Info:    ... okay on input line 10.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 10.
-LaTeX Font Info:    ... okay on input line 10.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 10.
-LaTeX Font Info:    ... okay on input line 10.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 10.
-LaTeX Font Info:    ... okay on input line 10.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 11.
+LaTeX Font Info:    ... okay on input line 11.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 11.
+LaTeX Font Info:    ... okay on input line 11.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 11.
+LaTeX Font Info:    ... okay on input line 11.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 11.
+LaTeX Font Info:    ... okay on input line 11.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 11.
+LaTeX Font Info:    ... okay on input line 11.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 11.
+LaTeX Font Info:    ... okay on input line 11.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 11.
+LaTeX Font Info:    ... okay on input line 11.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 11.
+LaTeX Font Info:    ... okay on input line 11.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 11.
+LaTeX Font Info:    ... okay on input line 11.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -357,7 +357,7 @@ File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring OFF on input line 10.
+Package hyperref Info: Link coloring OFF on input line 11.
  (./milestone2.out) (./milestone2.out)
 \@outlinefile=\write3
 \openout3 = `milestone2.out'.
@@ -365,80 +365,77 @@ Package hyperref Info: Link coloring OFF on input line 10.
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 36.
+(caption)                particular \caption on input line 44.
 See the caption package documentation for explanation.
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 69.
+(caption)                particular \caption on input line 82.
 See the caption package documentation for explanation.
 
 
 
 [1
 
-{/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/map/pdftex/updmap/pdftex.map}{/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}]
-<figures/m2_r0_learning_curves.png, id=20, 498.663pt x 281.853pt>
+{/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/map/pdftex/updmap/pdftex.map}{/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}{/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
+<figures/m2_r0_learning_curves.png, id=22, 498.663pt x 281.853pt>
 File: figures/m2_r0_learning_curves.png Graphic file (type png)
 <use figures/m2_r0_learning_curves.png>
-Package pdftex.def Info: figures/m2_r0_learning_curves.png  used on input line 73.
+Package pdftex.def Info: figures/m2_r0_learning_curves.png  used on input line 91.
 (pdftex.def)             Requested size: 189.4942pt x 107.10524pt.
-<figures/m2_e6_data_size.png, id=22, 714.7503pt x 251.4996pt>
+<figures/m2_e6_data_size.png, id=24, 714.7503pt x 251.4996pt>
 File: figures/m2_e6_data_size.png Graphic file (type png)
 <use figures/m2_e6_data_size.png>
-Package pdftex.def Info: figures/m2_e6_data_size.png  used on input line 73.
+Package pdftex.def Info: figures/m2_e6_data_size.png  used on input line 91.
 (pdftex.def)             Requested size: 289.2252pt x 101.77234pt.
-<figures/m2_rolling_cv.png, id=23, 570.2103pt x 245.718pt>
+<figures/m2_rolling_cv.png, id=26, 570.2103pt x 245.718pt>
 File: figures/m2_rolling_cv.png Graphic file (type png)
 <use figures/m2_rolling_cv.png>
-Package pdftex.def Info: figures/m2_rolling_cv.png  used on input line 93.
+Package pdftex.def Info: figures/m2_rolling_cv.png  used on input line 130.
 (pdftex.def)             Requested size: 309.16837pt x 133.23314pt.
-
-Overfull \hbox (18.12788pt too wide) in paragraph at lines 100--106
-\T1/cmtt/m/n/10 results/m2_run_log_seeds.csv \T1/cmr/m/n/10 (2-year split) and \T1/cmtt/m/n/10 results/m2_rolling_cv_runs.csv\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 m2_rolling_cv_pooled.csv\T1/cmr/m/n/10 ,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 117--117
-\T1/cmr/m/n/9 (daily ar-ti-cle count
- []
-
-
-Underfull \hbox (badness 1888) in paragraph at lines 117--117
-\T1/cmr/m/n/9 vs its trail-ing 1-year
- []
-
-
-Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 121.
-See the caption package documentation for explanation.
-
 
 
 [2 <./figures/m2_r0_learning_curves.png> <./figures/m2_e6_data_size.png> <./figures/m2_rolling_cv.png>]
+Underfull \hbox (badness 1043) in paragraph at lines 142--148
+\T1/cmr/m/n/10 1e-3, weight de-cay 1e-4, batch 64, dropout 0.2, early stop-ping with pa-tience 10, 3 seeds). All runs
+ []
+
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 145.
+(caption)                particular \caption on input line 161.
+See the caption package documentation for explanation.
+
+
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 180.
+See the caption package documentation for explanation.
+
+
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 197.
 See the caption package documentation for explanation.
 
 
 
-[3{/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
+[3]
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 185.
+(caption)                particular \caption on input line 234.
 See the caption package documentation for explanation.
 
-<figures/m2_error_analysis.png, id=47, 856.3995pt x 274.626pt>
+<figures/m2_error_analysis.png, id=50, 856.3995pt x 274.626pt>
 File: figures/m2_error_analysis.png Graphic file (type png)
 <use figures/m2_error_analysis.png>
-Package pdftex.def Info: figures/m2_error_analysis.png  used on input line 201.
+Package pdftex.def Info: figures/m2_error_analysis.png  used on input line 252.
 (pdftex.def)             Requested size: 473.72792pt x 151.91637pt.
 
+LaTeX Warning: `h' float specifier changed to `ht'.
 
-[4 <./figures/m2_error_analysis.png>]
 
-[5] (./milestone2.aux)
+
+[4]
+
+[5 <./figures/m2_error_analysis.png>] (./milestone2.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
@@ -447,18 +444,18 @@ Package rerunfilecheck Info: File `milestone2.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 11589 strings out of 473190
- 186280 string characters out of 5704335
- 605435 words of memory out of 5000000
- 34704 multiletter control sequences out of 15000+600000
- 568292 words of font info for 56 fonts, out of 8000000 for 9000
+ 11599 strings out of 473190
+ 186384 string characters out of 5704335
+ 607138 words of memory out of 5000000
+ 34712 multiletter control sequences out of 15000+600000
+ 568629 words of font info for 57 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,10n,79p,556b,683s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,10n,79p,415b,557s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfbx1000.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfbx1728.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfrm0900.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfti1000.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sftt1000.pfb>
-Output written on milestone2.pdf (5 pages, 477161 bytes).
+Output written on milestone2.pdf (5 pages, 470783 bytes).
 PDF statistics:
- 128 PDF objects out of 1000 (max. 8388607)
- 85 compressed objects within 1 object stream
- 22 named destinations out of 1000 (max. 500000)
+ 133 PDF objects out of 1000 (max. 8388607)
+ 89 compressed objects within 1 object stream
+ 23 named destinations out of 1000 (max. 500000)
  21 words of extra memory for PDF output out of 10000 (max. 10000000)
 
