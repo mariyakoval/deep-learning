@@ -104,7 +104,10 @@ Python 3.9, CPU only. Install, then run the Milestone 1 notebook (about 5 minute
 pip install -r requirements.txt && pip install -e .
 jupyter nbconvert --to notebook --execute --inplace notebooks/milestone1.ipynb
 jupyter nbconvert --to notebook --execute --inplace notebooks/milestone2.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/presentation_figures.ipynb
 ```
+
+`presentation_figures.ipynb` makes the extra figures for the final presentation (`figures/pres_*.png`); run it after the two milestone notebooks.
 
 Seeds are fixed and PyTorch runs in deterministic mode; two clean runs give byte-identical `results/*.csv`. Figures go to `figures/`.
 
