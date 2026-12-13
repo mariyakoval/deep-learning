@@ -59,7 +59,7 @@ moved to the next trading day, and 0 news dates fall outside the trading calenda
 \item \textbf{Fit on train only:} the scaling of the inputs, the regime cut-offs and 
 the news PCA (which shrinks the news embedding to 16 numbers) are all computed 
 from training data only. In the 9-year validation of Section~3, the cut-offs and the 
-PCA stay fixed on 2009--2017, so they were also computed on some years 
+PCA stay fixed on 2009-2017, so they were also computed on some years 
 that later serve as validation. This does not leak the answers because the cut-offs 
 are just fixed percentiles of the training data, and the PCA never looks at the labels.
 \end{itemize}
@@ -214,7 +214,7 @@ At most, these features could improve macro-F1 by about 0.02, which is too small
 distinguish from random variation. This suggests that daily news features do not help 
 a small model predict next week's volatility regime on this dataset.
 
-\section*{5. Test results (2020--2023, 1,001 days)}
+\section*{5. Test results (2020-2023, 1,001 days)}
 \textbf{Metric.} Accuracy is misleading when one class is rare and a missed crisis is costly, 
 so the main metric is macro-F1 over the three regimes, plus crisis recall; for the volatility 
 number we report MAE and RMSE on the annualized scale. All four rows below are scored on the same 
