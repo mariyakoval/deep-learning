@@ -57,7 +57,7 @@ Accuracy alone is misleading with a rare crisis class, so we report macro-F1, cr
 | Persistence | 0 | 0.543 | 0.574 | 0.541 | 0.077 | 0.116 |
 | 1D CNN (5 seeds) | 4,356 | 0.587 ± 0.015 | 0.765 ± 0.023 | 0.581 ± 0.015 | 0.069 ± 0.003 | 0.129 ± 0.009 |
 
-The CNN sees the last 20 days of log return, 21-day vol, relative volume and high-low range. Window, channels, learning rate and feature set were picked on validation loss only (`results/hparam_search.csv`). Macro features were dropped by that search: fed funds in the test years sits up to 19 train standard deviations above its training mean. Everything is produced by `notebooks/milestone1.ipynb`.
+The CNN sees the last 20 days of log return, 21-day vol, relative volume and high-low range. Window, channels, learning rate and feature set were picked on validation loss only (`results/milestone1/hparam_search.csv`). Macro features were dropped by that search: fed funds in the test years sits up to 19 train standard deviations above its training mean. Everything is produced by `notebooks/milestone1.ipynb`.
 
 ### Milestone 2 results
 
@@ -71,7 +71,11 @@ The CNN sees the last 20 days of log return, 21-day vol, relative volume and hig
 | X3 | + FinBERT embedding (16 PCs) | 0.525 ± 0.027 | -0.049 [-0.116, +0.018] |
 | X4 | + macro 3-month changes | 0.537 ± 0.031 | -0.019 [-0.061, +0.023] |
 
-News sentiment does not help (any gain is at most about +0.02 macro-F1), and the news embedding makes volatility forecasts worse. On test the M1 CNN beats persistence clearly on crisis recall (+0.21, paired bootstrap interval 0.13 to 0.31) but not on macro-F1, and it stays our main model.
+News sentiment does not help (any gain is at most about +0.02 macro-F1), and the news embedding makes volatility forecasts worse.
+
+### Final model
+
+Our rule picks the experiment with the best rolling validation macro-F1, so the **GRU (X1, 1,732 parameters) is the final model**. We keep it even though the M1 CNN scored a little higher on test, because the model is chosen on validation, never on test. On test 2020-2023 the GRU catches 79% of crisis days versus 57% for persistence (paired bootstrap interval for the gain: +0.14 to +0.33) and has lower volatility error, but its macro-F1 is about the same as persistence. See `notebooks/final.ipynb`.
 
 ## 5. The plan
 
@@ -96,20 +100,30 @@ News sentiment does not help (any gain is at most about +0.02 macro-F1), and the
 - **Survivorship bias.** News is filtered to today's S&P 500 members, not the index as it was at the time.
 - **Leakage.** Regime cutoffs and feature normalization use the train split only, and targets never cross a split boundary. Input windows may reach back before a split, since past features are known at prediction time.
 
+## Repo layout
+
+| Folder | What is in it |
+|---|---|
+| `notebooks/` | `eda.ipynb` (data checks), `milestone1.ipynb`, `milestone2.ipynb`, `final.ipynb` (final GRU model, presentation and poster) |
+| `figures/` | One subfolder per notebook. In `figures/final/`, the file name says where it is used (`slide4_…`, `poster_…`) |
+| `results/` | Tables, one subfolder per notebook |
+| `src/dl_fin/` | Data, features, labels, models, training and metrics code the notebooks import |
+| `scripts/` | Rebuild the data from scratch (see below) |
+| `report/` | Milestone reports (LaTeX source and PDF) |
+| `legacy/` | Old code we no longer use (hidden Markov model, first news pipeline) |
+
 ## Run it
 
-Python 3.9, CPU only. Install, then run the Milestone 1 notebook (about 5 minutes; it uses the committed table, so no downloads):
+Python 3.9, CPU only. Install, then run the notebooks in order. They use the committed table, so no downloads are needed:
 
 ```bash
 pip install -r requirements.txt && pip install -e .
 jupyter nbconvert --to notebook --execute --inplace notebooks/milestone1.ipynb
 jupyter nbconvert --to notebook --execute --inplace notebooks/milestone2.ipynb
-jupyter nbconvert --to notebook --execute --inplace notebooks/presentation_figures.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/final.ipynb
 ```
 
-`presentation_figures.ipynb` makes the extra figures for the final presentation (`figures/pres_*.png`); run it after the two milestone notebooks.
-
-Seeds are fixed and PyTorch runs in deterministic mode; two clean runs give byte-identical `results/*.csv`. Figures go to `figures/`.
+`final.ipynb` reads the results of `milestone2.ipynb`, so run it last. Seeds are fixed and PyTorch runs in deterministic mode; two clean runs give byte-identical figures and tables.
 
 To rebuild the data from scratch (needs internet and Hugging Face access for news):
 

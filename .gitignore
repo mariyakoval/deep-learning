@@ -14,3 +14,10 @@ __pycache__/
 *.pt
 *.code-workspace
 .ipynb_checkpoints/
+# LaTeX build files
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
